@@ -144,6 +144,25 @@ section[id]{scroll-margin-top:112px}
 .etiqueta:hover{box-shadow:0 10px 22px rgba(46,33,26,.28)}
 .etiqueta:focus-visible{outline:3px solid var(--arcilla);outline-offset:2px}
 .hero-nota{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--nogal-suave);margin-top:var(--p16);text-align:right}
+/* Vitrina del hero (variante 2026-12-03): la lista pequeña a la derecha, el mueble elegido en grande */
+.vitrina{display:grid;grid-template-columns:1fr 176px;gap:var(--p24);max-width:1120px;margin:0 auto;align-items:start}
+.vitrina-foto{position:relative;border:6px solid var(--nogal);outline:1px solid var(--linea);outline-offset:6px;border-radius:var(--radio);overflow:hidden;aspect-ratio:3/2;background:var(--hueso-osc);margin:0}
+.vitrina-foto img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1)}
+.vitrina-foto img.cambiando{opacity:0;transform:scale(.985)}
+.vitrina-panel{background:#FAF7F1;border:1px solid var(--linea);border-radius:var(--radio);padding:var(--p16) var(--p12);display:flex;flex-direction:column;align-items:center;gap:var(--p16)}
+.vitrina-minis{display:flex;flex-direction:column;gap:var(--p12);align-items:center}
+.mini{width:64px;height:64px;border-radius:50%;border:2px solid transparent;padding:2px;background:transparent;cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+.mini img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.mini:hover{transform:scale(1.05)}
+.mini.activa{border-color:var(--nogal);transform:scale(1.07)}
+.mini:focus-visible{outline:3px solid var(--arcilla);outline-offset:2px}
+.vitrina-datos{text-align:center;border-top:1px solid var(--linea);padding-top:var(--p12);width:100%}
+.vitrina-nombre{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:18px;line-height:1.25;margin-bottom:var(--p4)}
+.vitrina-precio{font-size:19px;font-weight:800;margin-bottom:var(--p8)}
+.vitrina-link{color:var(--arcilla);font-weight:700;font-size:15px;text-decoration:none}
+.vitrina-link:hover{text-decoration:underline}
+@media (prefers-reduced-motion: reduce){.vitrina-foto img{transition:none}.mini{transition:none}}
+@media (max-width:860px){.vitrina{grid-template-columns:1fr}.vitrina-minis{flex-direction:row;flex-wrap:wrap;justify-content:center}}
 /* Tira de prueba */
 .prueba{background:var(--nogal);color:var(--hueso);margin-top:var(--espacio-seccion)}
 .prueba .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--p24);padding-top:var(--p32);padding-bottom:var(--p32)}
@@ -349,13 +368,26 @@ footer a{text-decoration:underline}
       <a class="btn btn-contorno" href="https://maps.app.goo.gl/1X5pGxzp2ykhwkS78" target="_blank" rel="noopener" data-es="Cómo llegar" data-en="Get directions">Cómo llegar</a>
     </div>
   </div>
-  <figure class="hero-foto">
-    <img src="imgs/hero.webp" width="1200" height="800" fetchpriority="high" alt="Sala montada con seccional claro, mesa de centro y cojines en una tienda de muebles">
-    <a class="etiqueta tag1" href="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/a0cf94dd-8d6b-4f0d-b778-408bfc1c10ec"><small data-es="Seccional" data-en="Sectional">Seccional</small> $1,199</a>
-    <a class="etiqueta tag2" href="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/72ee98c5-17ef-497f-8ef6-ad722e0b70cd"><small data-es="Sofá" data-en="Sofa">Sofá</small> $999</a>
-    <a class="etiqueta tag3" href="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/a7943207-61de-41b6-bb5e-c88865fd06f6"><small data-es="Mesa de centro" data-en="Coffee table">Mesa de centro</small> $349</a>
-  </figure>
-  <p class="hero-nota" data-es="Foto y precios de muestra — toca un precio para ver el mueble en la tienda." data-en="Sample photo and prices — tap a price to see the piece in the store.">Foto y precios de muestra — toca un precio para ver el mueble en la tienda.</p>
+  <div class="vitrina">
+    <figure class="vitrina-foto">
+      <img id="vitrina-img" src="imgs/hero.webp" width="1200" height="800" fetchpriority="high" alt="Sala montada con seccional claro, mesa de centro y cojines en una tienda de muebles">
+    </figure>
+    <div class="vitrina-panel">
+      <div class="vitrina-minis" role="group" aria-label="Elige un mueble para verlo en grande">
+        <button type="button" class="mini activa" aria-pressed="true" data-img="imgs/hero.webp" data-alt="Sala montada con seccional claro, mesa de centro y cojines en una tienda de muebles" data-nombre-es="Seccional tapizado" data-nombre-en="Upholstered sectional" data-precio="$1,199" data-url="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/a0cf94dd-8d6b-4f0d-b778-408bfc1c10ec"><img src="imgs/prod-seccional.webp" alt="" loading="lazy"></button>
+        <button type="button" class="mini" aria-pressed="false" data-img="imgs/prod-sofa.webp" data-alt="Sofá tapizado en crema con cojines, a juego con el seccional de la foto principal" data-nombre-es="Sofá y loveseat" data-nombre-en="Sofa and loveseat" data-precio="$999" data-url="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/72ee98c5-17ef-497f-8ef6-ad722e0b70cd"><img src="imgs/prod-sofa.webp" alt="" loading="lazy"></button>
+        <button type="button" class="mini" aria-pressed="false" data-img="imgs/prod-recamara.webp" data-alt="Recámara queen montada con cabecera tapizada y burós a juego" data-nombre-es="Recámara queen de 4 piezas" data-nombre-en="4-piece queen bedroom set" data-precio="$1,099" data-url="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/8cf22c8b-a4ff-4bb6-ade2-458d358c1513"><img src="imgs/prod-recamara.webp" alt="" loading="lazy"></button>
+        <button type="button" class="mini" aria-pressed="false" data-img="imgs/prod-comedor.webp" data-alt="Comedor montado con mesa redonda y sillas tapizadas" data-nombre-es="Comedor de 5 piezas" data-nombre-en="5-piece dining set" data-precio="$1,099" data-url="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/9aac5951-6979-4299-9eca-c59da7690602"><img src="imgs/prod-comedor.webp" alt="" loading="lazy"></button>
+        <button type="button" class="mini" aria-pressed="false" data-img="imgs/prod-mesa-centro.webp" data-alt="Mesa de centro redonda de madera clara con repisa, la de la foto principal" data-nombre-es="Mesa de centro de madera" data-nombre-en="Wooden coffee table" data-precio="$349" data-url="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/a7943207-61de-41b6-bb5e-c88865fd06f6"><img src="imgs/prod-mesa-centro.webp" alt="" loading="lazy"></button>
+      </div>
+      <div class="vitrina-datos">
+        <p class="vitrina-nombre" id="vitrina-nombre" data-es="Seccional tapizado" data-en="Upholstered sectional">Seccional tapizado</p>
+        <p class="vitrina-precio" id="vitrina-precio">$1,199</p>
+        <a class="vitrina-link" id="vitrina-link" href="https://puntoready.newageprosystem.com/t/nuvora-furniture/p/a0cf94dd-8d6b-4f0d-b778-408bfc1c10ec"><span data-es="Ver en la tienda" data-en="See it in the store">Ver en la tienda</span> →</a>
+      </div>
+    </div>
+  </div>
+  <p class="hero-nota" data-es="Foto y precios de muestra — toca una miniatura para ver el mueble en grande." data-en="Sample photo and prices — tap a thumbnail to see the piece up close.">Foto y precios de muestra — toca una miniatura para ver el mueble en grande.</p>
 </div>
 
 <!-- TIRA DE PRUEBA -->
@@ -768,6 +800,41 @@ document.querySelectorAll('.filtros button').forEach(function(btn){
   }
   deslizar(document.getElementById('car-ventana'),function(d){irA(idx+d);});
   deslizar(capa,function(d){irA(idx+d);});
+})();
+/* Vitrina del hero (variante 2026-12-03): la miniatura elegida se ve en grande */
+(function(){
+  var img = document.getElementById('vitrina-img');
+  if(!img) return;
+  var nombre = document.getElementById('vitrina-nombre');
+  var precio = document.getElementById('vitrina-precio');
+  var link = document.getElementById('vitrina-link');
+  var minis = document.querySelectorAll('.mini');
+  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  minis.forEach(function(b){
+    var pre = new Image();
+    pre.src = b.getAttribute('data-img');
+  });
+  minis.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('activa')) return;
+      minis.forEach(function(b){ b.classList.remove('activa'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('activa');
+      btn.setAttribute('aria-pressed','true');
+      var aplicar = function(){
+        img.src = btn.getAttribute('data-img');
+        img.alt = btn.getAttribute('data-alt') || '';
+        nombre.setAttribute('data-es', btn.getAttribute('data-nombre-es'));
+        nombre.setAttribute('data-en', btn.getAttribute('data-nombre-en'));
+        nombre.textContent = document.documentElement.lang === 'en' ? btn.getAttribute('data-nombre-en') : btn.getAttribute('data-nombre-es');
+        precio.textContent = btn.getAttribute('data-precio');
+        link.href = btn.getAttribute('data-url');
+        img.classList.remove('cambiando');
+      };
+      if(reducido){ aplicar(); return; }
+      img.classList.add('cambiando');
+      setTimeout(aplicar, 170);
+    });
+  });
 })();
 </script>
 </body>
